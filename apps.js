@@ -15,14 +15,23 @@ const closeModal = function () {
   overlay.classList.add('hidden');
 };
 
-adminButton.addEventListener("click", function () {
-  openModal();
-  console.log("Admin button clicked, modal opened.");
-});
+if (adminButton) {
+  adminButton.addEventListener("click", function (e) {
+    e.preventDefault();
+    openModal();
+    console.log("Admin button clicked, modal opened.");
+  });
+}
 
-closeButton.addEventListener("click", function () {
-  closeModal();
-});
+if (closeButton) {
+  closeButton.addEventListener("click", function () {
+    closeModal();
+  });
+}
+
+if (overlay) {
+  overlay.addEventListener("click", closeModal);
+}
 
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && !modal.classList.contains("hidden")) {
@@ -31,59 +40,67 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-login.addEventListener("click", function (event) {
-  event.preventDefault();
-  const email = document.querySelector("#email").value;
-  const password = document.querySelector("#password").value;
-  if (!email || !password) {
-    alert("invalid email try again");
-  } else if (email === "muktarabdulkedr957@gmail.com" || password === "123") {
-    alert("login with successful");
-    window.location.href = "hucisa.html";
-  } else {
-    alert("invalid email ");
-  }
-});
+if (login) {
+  login.addEventListener("click", function (event) {
+    event.preventDefault();
+    const email = document.querySelector("#admin-email").value;
+    const password = document.querySelector("#admin-password").value;
+    if (!email || !password) {
+      alert("Please provide email and password");
+    } else if (email === "muktarabdulkedr957@gmail.com" && password === "123") {
+      alert("Login successful");
+      window.location.href = "hucisa.html";
+    } else {
+      alert("Invalid credentials");
+    }
+  });
+}
 
  
 document.addEventListener("DOMContentLoaded", function () {
-  const submitButton = document.querySelector("#submit");
+  const submitButton = document.querySelector("#join-submit");
 
-  submitButton.addEventListener("click", function (event) {
-    event.preventDefault();
+  if (submitButton) {
+    submitButton.addEventListener("click", function (event) {
+      event.preventDefault();
 
-    const username = document.querySelector("#username").value;
-    const email = document.querySelector("#email").value;
-    const huId = document.querySelector("#hu-id").value;
-    const department = document.querySelector("#department").value;
-    const year = document.querySelector("#year").value;
-    const phone = document.querySelector("#phone").value;
-    const reason = document.querySelector("#reason").value;
+      const username = document.querySelector("#join-username").value;
+      const email = document.querySelector("#join-email").value;
+      const huId = document.querySelector("#join-hu-id").value;
+      const department = document.querySelector("#join-department").value;
+      const year = document.querySelector("#join-year").value;
+      const phone = document.querySelector("#join-phone").value;
+      const reason = document.querySelector("#join-reason").value;
 
-    alert(
-      `Form Submitted Successfully!\n\n` +
-        `Username: ${username}\n` +
-        `Email: ${email}\n` +
-        `HU ID: ${huId}\n` +
-        `Department: ${department}\n` +
-        `Year: ${year}\n` +
-        `Phone: ${phone}\n` +
-        `Reason: ${reason}`
-    );
-  });
+      alert(
+        `Form Submitted Successfully!\n\n` +
+          `Username: ${username}\n` +
+          `Email: ${email}\n` +
+          `HU ID: ${huId}\n` +
+          `Department: ${department}\n` +
+          `Year: ${year}\n` +
+          `Phone: ${phone}\n` +
+          `Reason: ${reason}`
+      );
+    });
+  }
 
   
 });
 
-document.getElementById("menuToggle").addEventListener("click", () => {
-  const navContainer = document.getElementById("navContainer");
-  navContainer.classList.toggle("active");
-});
+const menuToggle = document.getElementById("menuToggle");
+if (menuToggle) {
+  menuToggle.addEventListener("click", () => {
+    const navContainer = document.getElementById("navContainer");
+    if (navContainer) navContainer.classList.toggle("active");
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.header');
   const menuItem2 = document.querySelector('.section');
 
-  const stikNav = function(entries, observer) {
+  const stikNav = function(entries) {
     const [entry] = entries;
     if (!entry.isIntersecting) {
       nav.classList.add('sticky');
@@ -105,18 +122,20 @@ const toggleBtn = document.querySelector('.color-toggle');
 
   document.body.classList.add('light-mode');
 
-  toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');
-    document.body.classList.toggle('dark-mode');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      document.body.classList.toggle('dark-mode');
 
-  })
+    });
+  }
   document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".box").forEach((box) => {
     const reviewId = box.getAttribute("data-id"); 
     const likeBtn = box.querySelector(".like-btn"); 
     const countSpan = box.querySelector(".like-count"); 
-    if (!countSpan) {
-      console.error(`Like count element not found for review ${reviewId}`);
+    if (!countSpan || !likeBtn) {
+      console.error(`Like elements not found for review ${reviewId}`);
       return; 
     }
 
@@ -129,7 +148,7 @@ const toggleBtn = document.querySelector('.color-toggle');
 
     
     likeBtn.addEventListener("click", () => {
-      let count = parseInt(countSpan.innerText); 
+      let count = parseInt(countSpan.innerText) || 0; 
       count++; 
       countSpan.innerText = count; 
       localStorage.setItem(reviewId, count); 

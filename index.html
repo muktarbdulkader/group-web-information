@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    
     <link rel="icon" href="images/image.webp" />
     <title>HUCISA</title>
     <link rel="stylesheet" href="style.css" />
@@ -16,36 +16,36 @@
     <header class="header">
         <div class="image"><img src="images/image.webp" alt="Logo" /> HUCISA</div>
        
-        <button class="menu-toggle" id="menuToggle">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
         <i class="fas fa-bars"></i>
       </button>
         <div class="nav-container" id="navContainer">
             <ul id="navMenu">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#about us">About Us</a></li>
-                <li><a href="#join us">Join Us</a></li>
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#join-us">Join Us</a></li>
                 
                 <li><a href="#review">Review</a></li>
                 <li><a href="#" id="admin">Admin</a></li>
             </ul>
-            <a href="#Contact Us"><button class="contact-button">Contact Us</button></a>
+            <a href="#contact-us" class="contact-button">Contact Us</a>
         </div>
-        <button class="color-toggle"><i class="fas fa-moon"></i></button>
+        <button class="color-toggle" aria-label="Toggle color mode"><i class="fas fa-moon"></i></button>
     </header>
 
     <div id="adminLoginForm" class="login-form hidden">
         <form action="#" method="POST" id="adminForm"   data-netlify="true"
             netlify-honeypot="bot-field">
-            <h2>login as</h2>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required />
+            <h2>Admin Login</h2>
+            <label for="admin-email">Email:</label>
+            <input type="email" id="admin-email" name="email" required />
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required />
+            <label for="admin-password">Password:</label>
+            <input type="password" id="admin-password" name="password" required />
 
             <button type="submit" id="login">Login</button>
         </form>
-        <button id="closeButton" class="close">&times;</button>
+        <button id="closeButton" class="close" aria-label="Close login form">&times;</button>
     </div>
 
     <div id="overlay" class="hidden"></div>
@@ -59,7 +59,7 @@
         <button>join us</button>
         <button class="learn">learn more</button>
     </section>
-    <section class="container" id="about us">
+    <section class="container" id="about-us">
         <div class="text">
             <h1>Purpose and Benefits</h1>
             <span>Discover why HUCISA exists and what it offers to its members.
@@ -67,7 +67,7 @@
         </div>
         <div class="box">
             <div class="row">
-                <img src="images/bg.jpg" alt="" />
+                <img src="images/bg.jpg" alt="About HUCISA" />
                 <div class="row4">
                     <div class="row2">
                         <strong>Purpose</strong>
@@ -118,7 +118,7 @@
         </p>
         <div class="box-container">
             <div class="box">
-                <img src="images/amir.png" alt="" />
+                <img src="images/amir.png" alt="Amir Ahmed" />
                 <div>
                     <h1>Amir Ahmed</h1>
                 </div>
@@ -128,7 +128,7 @@
                 </div>
             </div>
             <div class="box">
-                <img src="images/asmare.png" alt="" />
+                <img src="images/asmare.png" alt="Asmare admas" />
                 <div>
                     <h1>Asmare admas</h1>
                 </div>
@@ -138,7 +138,7 @@
                 </div>
             </div>
             <div class="box">
-                <img src="images/aj.png" alt="" />
+                <img src="images/aj.png" alt="Abdulfetah jemal" />
                 <div>
                     <h1>Abdulfetah jemal</h1>
                 </div>
@@ -148,7 +148,7 @@
                 </div>
             </div>
             <div class="box">
-                <img src="images/jemal.png" alt="" />
+                <img src="images/jemal.png" alt="jemal GEBI" />
                 <div>
                     <h1>jemal GEBI</h1>
                 </div>
@@ -158,7 +158,7 @@
                 </div>
             </div>
             <div class="box">
-                <img src="images/ruhama.png" alt="" />
+                <img src="images/ruhama.png" alt="Ruhmana petros" />
                 <div>
                     <h1>Ruhmana petros</h1>
                 </div>
@@ -169,7 +169,7 @@
             </div>
 
             <div class="box">
-                <img src="images/sena.png" alt="" />
+                <img src="images/sena.png" alt="Sena birhanu" />
                 <div>
                     <h1>Sena birhanu</h1>
                 </div>
@@ -180,7 +180,7 @@
             </div>
         </div>
     </section>
-    <section class="contact" id="join us">
+    <section class="contact" id="join-us">
         <div class="row">
             <div class="iframe">
                 <h2>Why You Should Join Us</h2>
@@ -195,17 +195,17 @@
                     <h2>Create Account</h2>
                 </div>
                 <form action="#">
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your username" required />
+                    <label for="join-username">Username:</label>
+                    <input type="text" id="join-username" name="username" placeholder="Enter your username" required />
 
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required />
+                    <label for="join-email">Email:</label>
+                    <input type="email" id="join-email" name="email" placeholder="Enter your email" required />
 
-                    <label for="hu-id"> HU ID </label>
-                    <input type="number" id="hu-id" name="hu-id" placeholder="enter your hu ID" required />
+                    <label for="join-hu-id"> HU ID </label>
+                    <input type="number" id="join-hu-id" name="hu-id" placeholder="enter your hu ID" required />
 
-                    <label for="repassword">department</label>
-                    <select name="dep" id="department">
+                    <label for="join-department">department</label>
+                    <select name="dep" id="join-department">
               <option value="select">select department</option>
               <option value="software engineering">software engineering</option>
               <option value="computer science">computer science</option>
@@ -213,8 +213,8 @@
               <option value="information science">information science</option>
               <option value="information technology">information technology</option>
             </select>
-                    <label for="repassword">year</label>
-                    <select name="year" id="year">
+                    <label for="join-year">year</label>
+                    <select name="year" id="join-year">
               <option value="select">select year</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -222,12 +222,12 @@
               <option value="4">4</option>
               <option value="5">5</option>
             </select>
-                    <label for="number">phone:</label>
-                    <input type="number" id="phone" name="number" placeholder="Enter your number" required />
-                    <label for="">reason</label>
-                    <input type="reason" id="reason" />
+                    <label for="join-phone">phone:</label>
+                    <input type="number" id="join-phone" name="number" placeholder="Enter your number" required />
+                    <label for="join-reason">reason</label>
+                    <textarea id="join-reason" name="reason" rows="3" placeholder="Why do you want to join?"></textarea>
 
-                    <button type="submit" id="submit">summit</button>
+                    <button type="submit" id="join-submit">submit</button>
                 </form>
             </div>
         </div>
@@ -249,7 +249,7 @@
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
-        <i class="fas fa-half-alt"></i>
+        <i class="fas fa-star-half-stroke"></i>
       </div>
       <button class="like-btn"><i class="fas fa-thumbs-up"></i> Like <span class="like-count">0</span></button>
     </div>
@@ -267,7 +267,7 @@
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
-        <i class="fas fa-half-alt"></i>
+        <i class="fas fa-star-half-stroke"></i>
       </div>
       <button class="like-btn"><i class="fas fa-thumbs-up"></i> Like <span class="like-count">0</span></button>
     </div>
@@ -285,8 +285,7 @@
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
         <i class="fas fa-star"></i>
-        <i class="fas fa-half-alt"></i>
-        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-stroke"></i>
       </div>
       <button class="like-btn"><i class="fas fa-thumbs-up"></i> Like <span class="like-count">0</span></button>
     </div>
@@ -296,7 +295,7 @@
 
 
 
-    <footer class="footer" id="Contact Us">
+    <footer class="footer" id="contact-us">
         <div class="footer2">
             <div class="hucisa">
                 <h3>HUCISA</h3>
@@ -304,15 +303,15 @@
                 <div>+251-916662982</div>
             </div>
             <div class="link">
-                <a href="#" class="fab fa-instagram"></a>
-                <a href="#" class="fab fa-linkedin"></a>
-                <a href="#" class="fab fa-telegram"></a>
+                <a href="#" class="fab fa-instagram" aria-label="Instagram"></a>
+                <a href="#" class="fab fa-linkedin" aria-label="LinkedIn"></a>
+                <a href="#" class="fab fa-telegram" aria-label="Telegram"></a>
             </div>
         </div>
         <p>© 2025 HUCISA. All rights reserved.</p>
         <div class="muktar">
             created by muktar
-            <a href="https://t.me/Mukti57" class="fab fa-telegram" target="_blank"></a>
+            <a href="https://t.me/Mukti57" class="fab fa-telegram" target="_blank" aria-label="Contact on Telegram"></a>
            
         </div>
     </footer>

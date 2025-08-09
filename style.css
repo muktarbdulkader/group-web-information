@@ -4,6 +4,8 @@
   --black: #13131a;
   --bg: #010103;
   --border: 0.1rem solid rgba(255, 255, 255, 0.3);
+  --accent: #4caf50;
+  --primary: #0ea5c6;
 }
 
 * {
@@ -19,6 +21,9 @@
   background-color: transparent;
   color: #fff;
 }
+body {
+  background-color: #0b0b10;
+}
 body.dark-mode {
   background-color: #111;
   color: #fff;
@@ -32,7 +37,11 @@ body.dark-mode {
   color: inherit;
 }
 
-
+@keyframes textColorChange {
+  0% { color: #ffffff; }
+  50% { color: var(--main-color); }
+  100% { color: #ffffff; }
+}
 .text-animated {
   font-size: 24px;
   animation: textColorChange 3s infinite;
@@ -123,7 +132,7 @@ header.sticky {
   position: fixed;
       top: 0;
       width: 100%;
-      background: linear-gradient(45deg, rgba(7, 7, 116, 0.792), #0f12115b);
+      background: linear-gradient(45deg, rgba(7, 7, 116, 0.92), rgba(15, 18, 17, 0.7));
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       z-index: 999;
   
@@ -178,8 +187,8 @@ header ul li a {
 
 header ul li a:hover {
   top: -5px;
-  letter-spacing: 0.5em;
-  border-bottom: 2px #4caf50;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid var(--accent);
 }
 
 #navMenu li {
@@ -188,25 +197,29 @@ header ul li a:hover {
 
 #navMenu li a {
   text-decoration: none;
-  color: rgba(245, 245, 245, 0.847);|
+  color: rgba(245, 245, 245, 0.95);
   font-weight: bold;
   padding: 5px 10px;
 }
 
 .nav-container .contact-button {
-  /* background-color: #4caf50; */
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  color: #fff;
   padding: 10px 20px;
-  border-radius: 5px;
+  border-radius: 999px;
   font-size: 1.6rem;
   cursor: pointer;
   border: none;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
   margin-left: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  
+}
+
+.nav-container .contact-button:hover {
+  background-color: #3e8e41;
+  transform: translateY(-1px);
 }
 
 header button:hover {
@@ -224,7 +237,7 @@ header button:hover {
 
 .section h1 {
   margin-bottom: 1rem;
-  color: rgba(245, 245, 245, 0.847);
+  color: rgba(245, 245, 245, 0.95);
   font-size: 50px;
   font-weight: bold;
   line-height: 1.2em;
@@ -257,7 +270,7 @@ header button:hover {
 }
 
 .section .learn {
-  border: 5px solid white;
+  border: 2px solid white;
   width: 20%;
   font-size: 15px;
   background: none;
@@ -341,9 +354,9 @@ header button:hover {
   background: rgba(211, 173, 127, 0.1);
   border-radius: 1rem;
   line-height: 2em;
-  font-size: 10px;
-  font-weight: bold;
-  color: color(rgb(23, 110, 58) green blue);
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6e6e6;
 }
 
 .container .box .row2 strong {
@@ -435,7 +448,7 @@ header button:hover {
 .box-web .box2 .box3 p,
 .box-web .box2 .box4 p {
   font-size: 1.6rem;
-  color: var(--black);
+  color: #eaeaea;
   line-height: 1.8em;
 }
 
@@ -458,13 +471,13 @@ header button:hover {
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
   color: #fff;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .menu .box-container .box:hover {
-  background: linear-gradient(45deg, rgba(255, 255, 255, 0.679), #0f12115b);
-  color: #000;
-  transform: scale(1.05);
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(15, 18, 17, 0.35));
+  color: #fff;
+  transform: translateY(-2px) scale(1.02);
   box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2); 
 }
 
@@ -583,7 +596,7 @@ header button:hover {
 
 .form-header h2 {
   text-align: center;
-  color: #333;
+  color: #eee;
   margin-bottom: 2rem;
 }
 
@@ -595,10 +608,10 @@ form {
 form label {
   font-size: 1.6rem;
   margin-bottom: 15px;
-  color: rgb(32, 11, 96);
+  color: #e0e7ff;
 }
 
-input {
+input, textarea, select {
   margin-bottom: 0.5rem;
   padding: 10px;
   font-size: 1.6rem;
@@ -606,10 +619,9 @@ input {
   border-radius: 5px;
   width: 100%;
   color: #010301;
- 
-  
+  background-color: #fff;
 }
-input::placeholder {
+input::placeholder, textarea::placeholder {
   font-size: 1.6rem;
   color: #000;
   
@@ -639,12 +651,12 @@ button:hover {
   background: linear-gradient(45deg, rgba(7, 7, 116, 0.792), #0f12115b);
 }
 
-input:invalid {
+input:invalid, textarea:invalid, select:invalid {
   border-color: #e74c3c;
 }
 
-input:valid {
-  border-color: linear-gradient(45deg, rgba(7, 7, 116, 0.792), #0f12115b);
+input:valid, textarea:valid, select:valid {
+  border-color: #3e8e41;
 }
 
 select {
@@ -707,11 +719,12 @@ select option {
   font-size: 2rem;
   color: white;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
 .footer .footer2 .link a:hover {
   color: yellow;
+  transform: translateY(-2px);
 }
 
 .footer p {
@@ -767,10 +780,9 @@ footer .muktar a {
 }
 
 .review .box-container .box p {
-  font: 1.6rem;
-  font-size: larger;
+  font-size: 1.8rem;
   line-height: 1.8;
-  color: #ccc
+  color: #e5e7eb;
   padding: 2rem 0;
   text-align: justify;
   font-weight: 600;
@@ -801,7 +813,7 @@ footer .muktar a {
   font-size: 1.5rem;
   color: var(--main-color);
 }
-.review .box-container .box .stars i:nth-child(n + 4) {
+.review .box-container .box .stars i:nth-child(n + 5) {
   color: #ccc;
 }
 .review .box-container .box .stars i:hover {
@@ -843,7 +855,7 @@ footer .muktar a {
     margin: 0;
   }
   .menu .box-container .box:hover {
-    background: linear-gradient(45deg, rgba(255, 255, 255, 0.679), #0f12115b);
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(15, 18, 17, 0.35));
   }
   .section h1 {
     font-size: 2.5rem;
@@ -1133,7 +1145,7 @@ footer .muktar a {
     padding: 1rem;
   }
   .menu .box-container .box:hover {
-    background: linear-gradient(45deg, rgba(255, 255, 255, 0.679), #0f12115b);
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(15, 18, 17, 0.35));
   }
   .menu p {
     font-size: 1rem;
@@ -1169,12 +1181,16 @@ footer .muktar a {
   #navMenu {
     flex-direction: column;
     width: 100%;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    padding: 12px;
   }
   #navMenu li {
     margin: 10px 0;
   }
   .contact-button {
     text-align: center;
+    width: 100%;
   }
   .menu-toggle {
     display: block;
